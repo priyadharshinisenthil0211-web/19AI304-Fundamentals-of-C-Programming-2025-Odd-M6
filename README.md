@@ -32,8 +32,33 @@ To develop a C program using the static storage class in a function with a param
   Repeat Step 6 for all function calls.
 ### Step 8:
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+// Function with parameter and no return value
+void display(int n);
+
+int main() {
+    int input;
+
+    printf("Enter an integer: ");
+    scanf("%d", &input);
+
+    for (int i = 0; i < 5; i++) {
+        display(input);
+    }
+    printf("\n");
+
+    return 0;
+}
+
+void display(int n) {
+    static float base = 100.25;
+    printf("%.2f   ", base + n);
+    base += 100.25;
+}
 # Output:
+<img width="887" height="117" alt="image" src="https://github.com/user-attachments/assets/452d2069-373e-41dc-90c1-496094dd5106" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -78,8 +103,82 @@ Thus, the program was implemented and executed successfully, and the required ou
   Display the result.
 ### Step 11:
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+// Function declarations
+int add(int a, int b);
+int subtract(int a, int b);
+int multiply(int a, int b);
+int divide(int a, int b);
+
+int main() {
+    int num1, num2, choice, result;
+    int (*operation)(int, int); // Function pointer declaration
+
+    // Input two integers
+    printf("Enter two integers: ");
+    scanf("%d %d", &num1, &num2);
+
+    // Display menu
+    printf("Choose an operation:\n");
+    printf("1. Add\n");
+    printf("2. Subtract\n");
+    printf("3. Multiply\n");
+    printf("4. Divide\n");
+    printf("Enter your choice (1-4): ");
+    scanf("%d", &choice);
+
+    // Assign function pointer based on user's choice
+    switch (choice) {
+        case 1:
+            operation = add;
+            break;
+        case 2:
+            operation = subtract;
+            break;
+        case 3:
+            operation = multiply;
+            break;
+        case 4:
+            if (num2 == 0) {
+                printf("Error: Division by zero is not allowed.\n");
+                return 1;
+            }
+            operation = divide;
+            break;
+        default:
+            printf("Error: Invalid choice.\n");
+            return 1;
+    }
+
+    // Call the function using the function pointer
+    result = operation(num1, num2);
+
+    // Display the result
+    printf("Result = %d\n", result);
+
+    return 0;
+}
+
+// Function definitions
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+int divide(int a, int b) {
+    return a / b;
+}
 # Output:
+<img width="593" height="256" alt="image" src="https://github.com/user-attachments/assets/66c770c9-ac1b-4d8d-a81e-6c36725d6b1b" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -122,8 +221,66 @@ Thus, the program was implemented and executed successfully, and the required ou
   - **Step 9.2:** If employee salary equals `high`, print employee number, name, and salary.
 ### Step 10:
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+// Structure definition for employee details
+struct employee {
+    int eno;
+    char ename[50];
+    float salary;
+};
+
+int main() {
+    int n, i;
+    float high;
+
+    printf("Enter the number of employees: ");
+    scanf("%d", &n);
+
+    if (n <= 0) {
+        printf("Invalid number of employees.\n");
+        return 1;
+    }
+
+    struct employee emp[n];
+
+    // Input details for n employees
+    for (i = 0; i < n; i++) {
+        printf("\nEnter details for employee %d:\n", i + 1);
+        printf("Employee Number: ");
+        scanf("%d", &emp[i].eno);
+
+        printf("Employee Name: ");
+        scanf(" %[^\n]", emp[i].ename); // Reads name including spaces
+
+        printf("Salary: ");
+        scanf("%f", &emp[i].salary);
+    }
+
+    // Initialize high with the salary of the first employee
+    high = emp[0].salary;
+
+    // Find the highest salary
+    for (i = 1; i < n; i++) {
+        if (emp[i].salary > high) {
+            high = emp[i].salary;
+        }
+    }
+
+    // Display employee(s) with the highest salary
+    printf("\nEmployee(s) with the highest salary (%.2f):\n", high);
+    for (i = 0; i < n; i++) {
+        if (emp[i].salary == high) {
+            printf("Emp No: %d | Name: %s | Salary: %.2f\n",
+                   emp[i].eno, emp[i].ename, emp[i].salary);
+        }
+    }
+
+    return 0;
+}
 # Output:
+<img width="508" height="280" alt="image" src="https://github.com/user-attachments/assets/904c89f3-62f4-493f-8548-79daa92180fd" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -165,8 +322,74 @@ Thus, the program was implemented and executed successfully, and the required ou
   Display the calculated age (years, months, and days) in the `main` function.
 ### Step 9:
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+// Structure definition to store current date, birth date, and calculated age
+struct date {
+    int c_date, c_month, c_year;
+    int b_date, b_month, b_year;
+    int cal_date, cal_month, cal_year;
+};
+
+// Function declaration: passes structure by reference and returns pointer to it
+struct date* findAge(struct date *d);
+
+int main() {
+    struct date d;
+
+    // Initialize current date and birth date (you can also use scanf to read them)
+    d.c_date = 18;
+    d.c_month = 12;
+    d.c_year = 2026;
+
+    d.b_date = 2;
+    d.b_month = 11;
+    d.b_year = 2008;
+
+    // Pass structure by reference
+    struct date *res = findAge(&d);
+
+    printf("Current Date: %02d/%02d/%04d\n", d.c_date, d.c_month, d.c_year);
+    printf("Birth Date:   %02d/%02d/%04d\n", d.b_date, d.b_month, d.b_year);
+    printf("Present Age:  %d years, %d months, %d days\n",
+           res->cal_year, res->cal_month, res->cal_date);
+
+    return 0;
+}
+
+struct date* findAge(struct date *d) {
+    // Days in each month (index 0 unused; 1 = Jan .. 12 = Dec)
+    int month[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    // Handle leap year for February if needed
+    int year_for_feb = (d->c_month == 1) ? (d->c_year - 1) : d->c_year;
+    if ((year_for_feb % 4 == 0 && year_for_feb % 100 != 0) || (year_for_feb % 400 == 0)) {
+        month[2] = 29;
+    }
+
+    // Borrow days from previous month if birth day > current day
+    if (d->b_date > d->c_date) {
+        int prev_month = (d->c_month == 1) ? 12 : (d->c_month - 1);
+        d->c_date += month[prev_month];
+        d->c_month -= 1;
+    }
+
+    // Borrow months from previous year if birth month > current month
+    if (d->b_month > d->c_month) {
+        d->c_year -= 1;
+        d->c_month += 12;
+    }
+
+    // Calculate age
+    d->cal_date = d->c_date - d->b_date;
+    d->cal_month = d->c_month - d->b_month;
+    d->cal_year = d->c_year - d->b_year;
+
+    return d;
+}
 # Output:
+<img width="626" height="122" alt="image" src="https://github.com/user-attachments/assets/1ea7435a-6ee0-4549-83f3-716e9fcb270e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -201,8 +424,74 @@ Thus, the program was implemented and executed successfully, and the required ou
   Access and print the same value using the pointer `ptr` in character format.
 ### Step 10:
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+// Structure definition to store current date, birth date, and calculated age
+struct date {
+    int c_date, c_month, c_year;
+    int b_date, b_month, b_year;
+    int cal_date, cal_month, cal_year;
+};
+
+// Function declaration: passes structure by reference and returns pointer to it
+struct date* findAge(struct date *d);
+
+int main() {
+    struct date d;
+
+    // Initialize current date and birth date (you can also use scanf to read them)
+    d.c_date = 18;
+    d.c_month = 12;
+    d.c_year = 2026;
+
+    d.b_date = 2;
+    d.b_month = 11;
+    d.b_year = 2008;
+
+    // Pass structure by reference
+    struct date *res = findAge(&d);
+
+    printf("Current Date: %02d/%02d/%04d\n", d.c_date, d.c_month, d.c_year);
+    printf("Birth Date:   %02d/%02d/%04d\n", d.b_date, d.b_month, d.b_year);
+    printf("Present Age:  %d years, %d months, %d days\n",
+           res->cal_year, res->cal_month, res->cal_date);
+
+    return 0;
+}
+
+struct date* findAge(struct date *d) {
+    // Days in each month (index 0 unused; 1 = Jan .. 12 = Dec)
+    int month[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    // Handle leap year for February if needed
+    int year_for_feb = (d->c_month == 1) ? (d->c_year - 1) : d->c_year;
+    if ((year_for_feb % 4 == 0 && year_for_feb % 100 != 0) || (year_for_feb % 400 == 0)) {
+        month[2] = 29;
+    }
+
+    // Borrow days from previous month if birth day > current day
+    if (d->b_date > d->c_date) {
+        int prev_month = (d->c_month == 1) ? 12 : (d->c_month - 1);
+        d->c_date += month[prev_month];
+        d->c_month -= 1;
+    }
+
+    // Borrow months from previous year if birth month > current month
+    if (d->b_month > d->c_month) {
+        d->c_year -= 1;
+        d->c_month += 12;
+    }
+
+    // Calculate age
+    d->cal_date = d->c_date - d->b_date;
+    d->cal_month = d->c_month - d->b_month;
+    d->cal_year = d->c_year - d->b_year;
+
+    return d;
+}
 # Output:
+<img width="577" height="143" alt="image" src="https://github.com/user-attachments/assets/5a3fe32c-94f4-4328-a6f7-7984416b7769" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
